@@ -1,6 +1,6 @@
 .PHONY: setup run test clean metrics-summary help
 
-PYTHON_EXEC = uv run python
+PYTHON_EXEC = uv run env PYTHONPATH=. python
 
 help:
 	@echo "========================================================================"
@@ -30,7 +30,7 @@ run:
 
 test:
 	@echo "Ejecutando tests unitarios y de integración..."
-	uv run pytest -v tests/
+	uv run env PYTHONPATH=. pytest -v tests/
 
 metrics-summary:
 	@if [ -f metrics/metrics.json ]; then \
