@@ -1,0 +1,12 @@
+[
+  {
+    "query_id": "8a34c1d3-9dab-41f1-89cc-fab4031912f1",
+    "hashed_query": "8aa59aeb2e4477062562d8f54d6b52f6a3c2efa49e56003a5fe5fb6517fc7269",
+    "hashed_response": "c7d6fd820bb4fdf0de93d2fc038c92ece75775917dce820e524ed45d7dde20e2",
+    "prompt_tokens": 359,
+    "completion_tokens": 106,
+    "total_tokens": 465,
+    "latency_ms": 3514.4,
+    "estimated_cost_usd": 0.000117
+  }
+]
