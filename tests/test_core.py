@@ -1,7 +1,6 @@
-import pytest
 from unittest.mock import patch, MagicMock
 from src.graph import run_support_agent
-from src.schemas import QueryMetrics, AssistantResponse
+from src.schemas import AssistantResponse
 
 def test_safety_guardrail_blocks_injection():
     """1. Test de Unidad: Verifica que el nodo de seguridad bloquee inyecciones maliciosas."""
