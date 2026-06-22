@@ -11,7 +11,7 @@ def setup_logger():
     handler = colorlog.StreamHandler()
     handler.setFormatter(colorlog.ColoredFormatter(
         '{log_color}[{levelname}] {asctime} - {message}',
-        datefmt='$H:%M:%S',
+        datefmt='%H:%M:%S',
         style='{',
         log_colors={
             'DEBUG': 'cyan',
