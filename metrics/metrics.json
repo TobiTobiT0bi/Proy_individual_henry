@@ -8,5 +8,65 @@
     "total_tokens": 465,
     "latency_ms": 3514.4,
     "estimated_cost_usd": 0.000117
+  },
+  {
+    "query_id": "f6351b35-1a30-4a6c-a799-37eb8e9a0d46",
+    "hashed_query": "8aa59aeb2e4477062562d8f54d6b52f6a3c2efa49e56003a5fe5fb6517fc7269",
+    "hashed_response": "3fd3ad215b47af45f9072e8bcca284d9a88619acea85eb3ea48b12c479daffc9",
+    "prompt_tokens": 359,
+    "completion_tokens": 116,
+    "total_tokens": 475,
+    "latency_ms": 4072.1,
+    "estimated_cost_usd": 0.000123
+  },
+  {
+    "query_id": "e52381e7-0fcd-41c4-9d38-81c541068091",
+    "hashed_query": "8aa59aeb2e4477062562d8f54d6b52f6a3c2efa49e56003a5fe5fb6517fc7269",
+    "hashed_response": "b9ccc7032a7bc20b35fca132882946835ed258fd519334b4dccb941de7129b95",
+    "prompt_tokens": 359,
+    "completion_tokens": 112,
+    "total_tokens": 471,
+    "latency_ms": 3181.4,
+    "estimated_cost_usd": 0.000121
+  },
+  {
+    "query_id": "2a02b310-088f-43f1-b035-7da8b0a51d33",
+    "hashed_query": "8aa59aeb2e4477062562d8f54d6b52f6a3c2efa49e56003a5fe5fb6517fc7269",
+    "hashed_response": "d1e35a4b65f57217395ca080da390dc8918dc6e37681b2ad25024814d32831fc",
+    "prompt_tokens": 359,
+    "completion_tokens": 97,
+    "total_tokens": 456,
+    "latency_ms": 2050.32,
+    "estimated_cost_usd": 0.000112
+  },
+  {
+    "query_id": "67f42ed0-952b-4264-b31b-b14b7620975c",
+    "hashed_query": "8aa59aeb2e4477062562d8f54d6b52f6a3c2efa49e56003a5fe5fb6517fc7269",
+    "hashed_response": "f617d8122b43b9fe85d96d6a6b8334a0dc0ae75c6b2fe0af458932c5cdb7c9b5",
+    "prompt_tokens": 359,
+    "completion_tokens": 108,
+    "total_tokens": 467,
+    "latency_ms": 2320.18,
+    "estimated_cost_usd": 0.000119
+  },
+  {
+    "query_id": "be16854d-8166-4a60-a564-45f098f079c1",
+    "hashed_query": "96f90e582d005a67660fb6586f8e1be72ae9607fa9f1a5a453822bf85ec01201",
+    "hashed_response": "224b3665356e7de6ba8955ea87ee5b32a30cacfb09905fffd4be822634fabdcf",
+    "prompt_tokens": 150,
+    "completion_tokens": 50,
+    "total_tokens": 200,
+    "latency_ms": 0.2,
+    "estimated_cost_usd": 0.00012
+  },
+  {
+    "query_id": "23d9e235-02c4-44e0-89e2-e8da58cb5d35",
+    "hashed_query": "96f90e582d005a67660fb6586f8e1be72ae9607fa9f1a5a453822bf85ec01201",
+    "hashed_response": "224b3665356e7de6ba8955ea87ee5b32a30cacfb09905fffd4be822634fabdcf",
+    "prompt_tokens": 150,
+    "completion_tokens": 50,
+    "total_tokens": 200,
+    "latency_ms": 0.22,
+    "estimated_cost_usd": 0.00012
   }
 ]
