@@ -21,16 +21,19 @@ def safety_node(state: AgentState) -> Dict[str, Any]:
     is_safe = content_moderation_check(state.get("user_query"))
 
     if not is_safe:
+        logger.warning("Nodo [Safety] ¡ALERTA! Intento de Prompt Injection detectado.")
         logger.warning("Nodo [Safety]: Consulta bloqueada por políticas de seguridad.")
         return {
             "safety_passed": False, 
             "error": "Query blocked by safety guardrails."
         }
+    logger.info("[Nodo: Safety] Control de moderación aprobado. Pasando al asistente.")
     
 def assistant_node(state: AgentState) -> Dict[str, Any]:
     if not state.get("safety_passed", True):
         return {}
     
+    logger.info("[Nodo: Assistant] Invocando ChatOpenAI con output estructurado.")
     llm = ChatOpenAI(model=MODEL, temperature=0.2).with_structured_output(AssistantResponse, include_raw=True)
 
     prompt = PromptTemplate.from_template(PROMPT_TEMPLATE)
@@ -50,6 +53,7 @@ def assistant_node(state: AgentState) -> Dict[str, Any]:
     estimated_cost_usd = cb.total_cost
 
     parsed_output = raw_response["parsed"].model_dump()
+    logger.info("[Nodo: Assistant] Respuesta de la IA parseada exitosamente con Pydantic.")
 
     query_id = str(uuid.uuid4())
     hashed_query = hashlib.sha256(state["user_query"].encode("utf-8")).hexdigest()
@@ -68,6 +72,7 @@ def assistant_node(state: AgentState) -> Dict[str, Any]:
     }
 
     save_metrics_to_file(metrics)
+    logger.info(f"[METRICAS] UUID {query_id[:8]} generado. Datos anonimizados con SHA-256 y guardados.")
 
     return {
         "llm_output": parsed_output,

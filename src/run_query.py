@@ -14,6 +14,7 @@ def main():
 
     try:
         result = run_support_agent(user_query)
+        logger.info(f"[GRAFO] Ejecución finalizada correctamente.")
         
         if "error" in result:
             logger.error(f"Consulta rechazada: {result['error']}")
@@ -22,12 +23,18 @@ def main():
 
         logger.info("¡Respuesta generada con éxito por el modelo!")
 
-        print("\n📥 [JSON OUTPUT FOR DOWNSTREAM SYSTEMS]")
-        print(json.dumps(result["llm_response"], indent=2, ensure_ascii=False))
-        
-        print("\n📈 [METRICS PERFORMANCE]")
-        print(json.dumps(result["metrics"], indent=2, ensure_ascii=False))
-        print("====================================================\n")
+        metrics_dict = (
+            result["metrics"].model_dump() 
+            if hasattr(result["metrics"], "model_dump") 
+            else result["metrics"]
+        )
+        json_output = json.dumps(result["llm_response"], indent=2, ensure_ascii=False)
+        metrics_output = json.dumps(metrics_dict, indent=2, ensure_ascii=False)
+
+        logger.info("====================================================")
+        logger.info(f"📥 [JSON OUTPUT FOR DOWNSTREAM SYSTEMS]\n{json_output}")
+        logger.info(f"📈 [METRICS PERFORMANCE]\n{metrics_output}")
+        logger.info("====================================================")
         
     except Exception as e:
         logger.critical(f"Fallo catastrófico en la ejecución: {str(e)}")
