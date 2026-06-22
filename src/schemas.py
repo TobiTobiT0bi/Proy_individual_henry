@@ -1,5 +1,6 @@
-from pydantic import BaseModel, TypedDict, Field, Optional
-from typing import List
+from pydantic import BaseModel, Field
+from typing import List, Optional
+from typing_extensions import TypedDict
 class AssistantResponse(BaseModel):
     answer: str = Field(description="Respuesta concisa y directa a la pregunta del usuario.")
     confidence: float = Field(description="Estimación de confianza entre 0.0 y 1.0.")
