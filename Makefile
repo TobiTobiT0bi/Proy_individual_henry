@@ -16,9 +16,9 @@ help:
 setup:
 	@echo "Inicializando entorno virtual con uv..."
 	uv venv
-	@echo "Instalando dependencias desde requirements.txt..."
-	uv pip install -r requirements.txt
-	@if [ ! -f .env ]; then cp .env.example .env && echo "📝 Archivo .env creado. Por favor añade tus API keys."; fi
+	@echo "Instalando dependencias con uv sync..."
+	uv sync
+	@if [ ! -f .env ]; then cp .env.example .env && echo "Archivo .env creado. Por favor añade tus API keys."; fi
 	@echo "Entorno autoconfigurado con éxito."
 
 run:
