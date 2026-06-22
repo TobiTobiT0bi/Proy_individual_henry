@@ -1,6 +1,8 @@
 import time
 import json
 import os
+import uuid
+import hashlib
 from src.config import MODEL
 from typing import Dict, Any
 from langgraph.graph import StateGraph, END
@@ -41,13 +43,23 @@ def assistant_node(state: AgentState) -> Dict[str, Any]:
 
     end_time = time.time()
     latency_ms = (end_time - start_time) * 1000
-
+    
     prompt_tokens = cb.prompt_tokens
     completion_tokens = cb.completion_tokens
     total_tokens = cb.total_tokens
     estimated_cost_usd = cb.total_cost
-    
+
+    parsed_output = raw_response["parsed"].model_dump()
+
+    query_id = str(uuid.uuid4())
+    hashed_query = hashlib.sha256(state["user_query"].encode("utf-8")).hexdigest()
+    response_str = json.dumps(parsed_output, ensure_ascii=False)
+    hashed_response = hashlib.sha256(response_str.encode("utf-8")).hexdigest()
+
     metrics: QueryMetrics = {
+        "query_id": query_id,
+        "hashed_query": hashed_query,
+        "hashed_response": hashed_response,
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
         "total_tokens": total_tokens,
@@ -56,8 +68,6 @@ def assistant_node(state: AgentState) -> Dict[str, Any]:
     }
 
     save_metrics_to_file(metrics)
-
-    parsed_output = raw_response["parsed"].model_dump()
 
     return {
         "llm_output": parsed_output,

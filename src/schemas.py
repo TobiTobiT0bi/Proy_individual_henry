@@ -7,6 +7,9 @@ class AssistantResponse(BaseModel):
     actions: List[str] = Field(description="Lista de acciones recomendadas a seguir.")
 
 class QueryMetrics(BaseModel):
+    query_id: str
+    hashed_query: str
+    hashed_response: str
     prompt_tokens: int
     completion_tokens: int
     total_tokens: int

@@ -49,6 +49,15 @@ def test_assistant_node_generates_correct_contract(mock_chain_invoke):
 
     metrics = result["metrics"]
     assert isinstance(metrics, dict) or hasattr(metrics, "total_tokens")
+
+    query_id = metrics.query_id if hasattr(metrics, "query_id") else metrics["query_id"]
+    hashed_query = metrics.hashed_query if hasattr(metrics, "hashed_query") else metrics["hashed_query"]
+    hashed_response = metrics.hashed_response if hasattr(metrics, "hashed_response") else metrics["hashed_response"]
+    
+    assert isinstance(query_id, str) and len(query_id) > 0
+    assert isinstance(hashed_query, str) and len(hashed_query) == 64 # SHA-256 siempre mide 64 caracteres hex
+    assert isinstance(hashed_response, str) and len(hashed_response) == 64
+
     total_tokens = metrics.total_tokens if hasattr(metrics, "total_tokens") else metrics["total_tokens"]
     prompt_tokens = metrics.prompt_tokens if hasattr(metrics, "prompt_tokens") else metrics["prompt_tokens"]
     completion_tokens = metrics.completion_tokens if hasattr(metrics, "completion_tokens") else metrics["completion_tokens"]
