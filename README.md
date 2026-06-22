@@ -10,7 +10,7 @@ El proyecto está optimizado para configurarse e instalarse de forma automática
 
 1. Asegúrate de tener instalado `uv` en tu sistema.
 2. Clona este repositorio y posicionate en la raíz.
-3. Ejecuta el comando de autoconfiguración:
+3. Ejecuta el comando de autoconfiguración (utiliza bash):
    ```bash
    make setup
    ```

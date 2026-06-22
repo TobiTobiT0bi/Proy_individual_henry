@@ -9,8 +9,8 @@ help:
 	@echo "  make setup             - Inicializa entorno, venv e instala dependencias con uv"
 	@echo "  make run Q=\"texto\"   - Ejecuta el asistente CLI con una consulta del usuario"
 	@echo "  make test              - Ejecuta los tests automatizados vía pytest"
-	@echo "  make metrics-summary   - Muestra las últimas métricas guardadas"
-	@echo "  make clean             - Elimina archivos basura y cachés (__pycache__, etc.)"
+	@echo "  make metrics-summary   - Muestra las ultimas metricas guardadas"
+	@echo "  make clean             - Elimina archivos basura y caches (__pycache__, etc.)"
 	@echo "========================================================================"
 
 setup:
@@ -19,25 +19,25 @@ setup:
 	@echo "Instalando dependencias con uv sync..."
 	uv sync
 	@if [ ! -f .env ]; then cp .env.example .env && echo "Archivo .env creado. Por favor añade tus API keys."; fi
-	@echo "Entorno autoconfigurado con éxito."
+	@echo "Entorno autoconfigurado con exito."
 
 run:
 	@if [ -z "$(Q)" ]; then \
-		echo "Error: Debes pasar una consulta. Uso: make run Q=\"Tu pregunta aquí\""; \
+		echo "Error: Debes pasar una consulta. Uso: make run Q=\"Tu pregunta aca\""; \
 		exit 1; \
 	fi
 	@$(PYTHON_EXEC) src/run_query.py "$(Q)"
 
 test:
-	@echo "Ejecutando tests unitarios y de integración..."
+	@echo "Ejecutando tests unitarios y de integracion..."
 	uv run env PYTHONPATH=. pytest -v tests/
 
 metrics-summary:
 	@if [ -f metrics/metrics.json ]; then \
-		echo "Últimas métricas registradas en metrics/metrics.json:"; \
+		echo "Ultimas metricas registradas en metrics/metrics.json:"; \
 		cat metrics/metrics.json | tail -n 20; \
 	else \
-		echo "No se encontraron métricas. Ejecuta primero una consulta con 'make run Q=\"...\"'"; \
+		echo "No se encontraron metricas. Ejecuta primero una consulta con 'make run Q=\"...\"'"; \
 	fi
 
 clean:
