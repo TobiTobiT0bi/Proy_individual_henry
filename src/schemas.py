@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, TypedDict, Field, Optional
 from typing import List
 class AssistantResponse(BaseModel):
     answer: str = Field(description="Respuesta concisa y directa a la pregunta del usuario.")
@@ -11,3 +11,10 @@ class QueryMetrics(BaseModel):
     total_tokens: int
     latency_ms: float
     estimated_cost_usd: float
+
+class AgentState(TypedDict):
+    user_query: str
+    safety_passed: bool
+    llm_output: AssistantResponse
+    metrics: QueryMetrics
+    error: Optional[str]
