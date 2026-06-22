@@ -18,7 +18,7 @@ def setup_logger():
             'INFO': 'green',
             'WARNING': 'yellow',
             'ERROR': 'red',
-            'CRITICAL': 'red.bg_white',
+            'CRITICAL': 'red,bg_white',
         }
     ))
 

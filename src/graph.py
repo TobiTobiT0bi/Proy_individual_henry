@@ -29,33 +29,30 @@ def assistant_node(state: AgentState) -> Dict[str, Any]:
     if not state.get("safety_passed", True):
         return {}
     
-    with get_openai_callback() as cb:
-        llm = ChatOpenAI(model=MODEL, temperature=0.2).with_structured_output(AssistantResponse, include_raw=True)
+    llm = ChatOpenAI(model=MODEL, temperature=0.2).with_structured_output(AssistantResponse, include_raw=True)
 
     prompt = PromptTemplate.from_template(PROMPT_TEMPLATE)
     chain = prompt | llm
     
     start_time = time.time()
           
-    raw_response: AssistantResponse = chain.invoke
+    with get_openai_callback() as cb:
+        raw_response: AssistantResponse = chain.invoke({"user_input": state["user_query"]})
 
     end_time = time.time()
     latency_ms = (end_time - start_time) * 1000
-
-    ai_message = raw_response["raw"]
-    token_usage = ai_message.response_metadata.get("token_usage", {})
 
     prompt_tokens = cb.prompt_tokens
     completion_tokens = cb.completion_tokens
     total_tokens = cb.total_tokens
     estimated_cost_usd = cb.total_cost
     
-    metrics = {
+    metrics: QueryMetrics = {
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
         "total_tokens": total_tokens,
-        "latency_ms": latency_ms,
-        "estimated_cost_usd": estimated_cost_usd,
+        "latency_ms": round(latency_ms, 2),
+        "estimated_cost_usd": round(estimated_cost_usd, 6),
     }
 
     save_metrics_to_file(metrics)
@@ -83,7 +80,7 @@ workflow.add_edge("assistant_node", END)
 
 app = workflow.compile()
     
-def save_metrics_to_file(metrics: Dict[str, Any]):
+def save_metrics_to_file(metrics: QueryMetrics):
     os.makedirs("metrics", exist_ok=True)
     filepath = "metrics/metrics.json"
 
@@ -93,9 +90,9 @@ def save_metrics_to_file(metrics: Dict[str, Any]):
             try: data = json.load(f)
             except: pass
     
-    data.append(metrics.model_dump())
+    data.append(metrics)
     with open(filepath, "w") as f:
-        json.dump(data, indent=2)
+        json.dump(data, f, indent=2, ensure_ascii=False)
 
 def run_support_agent(user_query: str) -> Dict[str, Any]:
     initial_state = {
